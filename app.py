@@ -108,13 +108,18 @@ st.markdown(
     f'<span class="freshness">{source_text} · data through {date_max.strftime("%d %b %Y")}</span>',
     unsafe_allow_html=True,
 )
+if not live_source:
+    st.warning(
+        f"The official feed could not be loaded or validated. "
+        f"Showing the bundled snapshot through {date_max.strftime('%d %b %Y')} instead."
+    )
 
 st.markdown("<br>", unsafe_allow_html=True)
 filter_cols = st.columns([1.65, 1, 1, 1.3])
 with filter_cols[0]:
     chosen_dates = st.date_input(
         "Date range",
-        value=(date_max.date() - timedelta(days=89), date_max.date()),
+        value=(max(date_min.date(), date_max.date() - timedelta(days=89)), date_max.date()),
         min_value=date_min.date(),
         max_value=date_max.date(),
     )
@@ -225,7 +230,7 @@ with mix_tab:
                 name=column,
                 orientation="h",
                 marker_color=color,
-                text=[f"{mix_totals[column] / total_movements:.1%}"],
+                text=[f"{mix_totals[column] / total_movements:.1%}" if total_movements else "0.0%"],
                 textposition="inside",
                 hovertemplate=f"{column}<br>%{{x:,.0f}} movements<extra></extra>",
             )
