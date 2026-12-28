@@ -17,6 +17,7 @@ MODE_BY_CONTROL_POINT = {
     "Harbour Control": "Sea",
     "Heung Yuen Wai": "Road",
     "Hong Kong-Zhuhai-Macao Bridge": "Bridge",
+    "Huanggang": "Road",
     "Hung Hom": "Rail",
     "Kai Tak Cruise Terminal": "Sea",
     "Lo Wu": "Rail",
